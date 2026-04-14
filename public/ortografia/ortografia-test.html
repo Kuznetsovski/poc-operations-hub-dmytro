@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Test ortografii: ż i rz</title>
+    <link rel="stylesheet" href="/ortografia/ortografia-test.css" />
+  </head>
+  <body>
+    <div class="ot-app">
+      <header class="ot-header">
+        <div class="ot-header-text">
+          <h1>Test ortografii: ż i rz</h1>
+          <p>Wybierz poprawną sekwencję w każdym słowie.</p>
+        </div>
+        <button
+          id="ot-test-reward-immediate-btn"
+          type="button"
+          class="ot-reward-immediate-btn"
+          aria-label="Nagroda (test)"
+          title="Nagroda (test)"
+        >
+          &#128522;
+        </button>
+      </header>
+
+      <main class="ot-main">
+        <section id="ot-start" class="ot-screen">
+          <div class="ot-card">
+            <h2>Gotowy/a?</h2>
+            <p class="ot-subtitle">20 pytań. Na końcu dostaniesz wynik.</p>
+            <button id="ot-start-btn" type="button" class="ot-btn ot-btn--primary">
+              Start
+            </button>
+          </div>
+        </section>
+
+        <section id="ot-question" class="ot-screen ot-hidden" aria-live="polite">
+          <div class="ot-card">
+            <div class="ot-progress">
+              <span id="ot-q-counter" class="ot-progress-counter">Pytanie 1/20</span>
+              <span id="ot-q-score-hint" class="ot-progress-hint">Cel: wynik powyżej 90% = nagroda</span>
+            </div>
+
+            <h2 id="ot-q-title" class="ot-question-title">Uzupełnij słowo</h2>
+            <div id="ot-q-word" class="ot-word" role="group" aria-label="Słowo do uzupełnienia"></div>
+
+            <div class="ot-options" role="radiogroup" aria-label="Wybór sekwencji ż/rz">
+              <label class="ot-option">
+                <input id="ot-choice-z" type="radio" name="ot-choice" value="ż" />
+                <span class="ot-option-label">ż</span>
+                <span id="ot-preview-z" class="ot-option-preview"></span>
+              </label>
+
+              <label class="ot-option">
+                <input id="ot-choice-rz" type="radio" name="ot-choice" value="rz" />
+                <span class="ot-option-label">rz</span>
+                <span id="ot-preview-rz" class="ot-option-preview"></span>
+              </label>
+            </div>
+
+            <div class="ot-actions">
+              <button id="ot-back-btn" type="button" class="ot-btn ot-btn--secondary">
+                Cofnij
+              </button>
+              <button id="ot-next-btn" type="button" class="ot-btn ot-btn--primary">
+                Dalej
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section id="ot-results" class="ot-screen ot-hidden" aria-live="polite">
+          <div class="ot-card">
+            <h2>Wyniki</h2>
+            <div id="ot-results-summary" class="ot-results-summary"></div>
+
+            <div id="ot-results-list" class="ot-results-list" aria-label="Szczegóły odpowiedzi"></div>
+
+            <div class="ot-actions">
+              <button id="ot-restart-btn" type="button" class="ot-btn ot-btn--secondary">
+                Zagraj ponownie
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="ot-modal-backdrop" class="ot-modal-backdrop ot-hidden" aria-hidden="true">
+      <div
+        class="ot-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Nagroda"
+      >
+        <div class="ot-modal-header">
+          <div class="ot-modal-title">Nagroda</div>
+          <button id="ot-modal-close" class="ot-modal-close" type="button" aria-label="Zamknij">
+            ×
+          </button>
+        </div>
+        <div class="ot-modal-body">
+          <iframe
+            id="ot-video"
+            width="100%"
+            height="390"
+            src="about:blank"
+            title="Nagroda - YouTube"
+            frameborder="0"
+            allow="autoplay; encrypted-media"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/ortografia/ortografia-test.js"></script>
+  </body>
+</html>
+

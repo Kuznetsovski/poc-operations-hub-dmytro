@@ -1,0 +1,14 @@
+# Każda niepusta linia (bez komentarza #) to jeden film do nagrody.
+#
+# Obsługiwane formaty:
+# 1) sam videoId (np. CrHnVgPrNu0)
+# 2) URL: https://www.youtube.com/watch?v=VIDEO_ID
+# 3) embed URL: https://www.youtube-nocookie.com/embed/VIDEO_ID (lub youtube.com/embed/...)
+#
+# Gdy plik jest pusty albo nie da się go wczytać, nagroda nie pokaże filmu.
+
+# PRZYKŁAD (piterszef):
+https://www.youtube.com/watch?v=lFpptyAtF-s
+https://www.youtube.com/watch?v=wN8S2h6G9F0
+https://www.youtube.com/watch?v=pWlzSNYZCNY&pp=0gcJCcUKAYcqIYzv
+

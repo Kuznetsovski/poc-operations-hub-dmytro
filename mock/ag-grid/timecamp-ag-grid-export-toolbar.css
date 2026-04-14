@@ -1,0 +1,148 @@
+/*
+  Export toolbar styles inspired by TimeCamp export/report actions.
+  Suggested markup:
+
+    <div class="tcag-toolbar">
+      <div class="tcag-toolbar__left">...</div>
+      <div class="tcag-toolbar__right">
+        <button class="tcag-btn tcag-btn--default">Download Excel (XLSX)</button>
+        <button class="tcag-btn tcag-btn--default">CSV</button>
+      </div>
+    </div>
+*/
+
+:root {
+  --tcag-btn-bg: #ffffff;
+  --tcag-btn-text: #4f4f4f;
+  --tcag-btn-border: #dbdbdb;
+  --tcag-btn-hover-bg: #f1f9f3;
+  --tcag-btn-hover-border: #4bb063;
+  --tcag-btn-hover-text: #4bb063;
+  --tcag-btn-radius: 8px;
+  --tcag-btn-height: 39px;
+  --tcag-btn-font-size: 14px;
+  --tcag-toolbar-gap: 10px;
+}
+
+.tcag-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--tcag-toolbar-gap);
+  margin: 0 0 10px;
+}
+
+.tcag-toolbar__left,
+.tcag-toolbar__right {
+  display: flex;
+  align-items: center;
+  gap: var(--tcag-toolbar-gap);
+}
+
+.tcag-btn {
+  appearance: none;
+  border: 1px solid var(--tcag-btn-border);
+  background: var(--tcag-btn-bg);
+  color: var(--tcag-btn-text);
+  border-radius: var(--tcag-btn-radius);
+  min-height: var(--tcag-btn-height);
+  padding: 8px 14px;
+  font-size: var(--tcag-btn-font-size);
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.tcag-btn:hover {
+  background: var(--tcag-btn-hover-bg);
+  border-color: var(--tcag-btn-hover-border);
+  color: var(--tcag-btn-hover-text);
+}
+
+.tcag-btn:focus-visible {
+  outline: 1px solid var(--tcag-btn-hover-border);
+  outline-offset: 1px;
+}
+
+.tcag-btn:disabled,
+.tcag-btn[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.tcag-btn--icon-only {
+  width: var(--tcag-btn-height);
+  min-width: var(--tcag-btn-height);
+  padding: 0;
+}
+
+.tcag-btn__icon {
+  font-size: 14px;
+  line-height: 1;
+}
+
+.tcag-progress-panel {
+  border: 1px solid var(--tcag-btn-border);
+  border-radius: 8px;
+  padding: 20px;
+  background: #fff;
+  text-align: center;
+}
+
+.tcag-progress-panel__label {
+  display: block;
+  margin-bottom: 8px;
+  color: #6b6b6b;
+  font-size: 13px;
+}
+
+.tcag-progress {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: #e8e8e8;
+  overflow: hidden;
+}
+
+.tcag-progress__bar {
+  height: 100%;
+  width: 0;
+  background: #4bb063;
+  transition: width 180ms ease;
+}
+
+[data-theme="darkmode"] .tcag-btn {
+  --tcag-btn-bg: #303132;
+  --tcag-btn-text: #e8e9e9;
+  --tcag-btn-border: #646565;
+  --tcag-btn-hover-bg: #313234;
+  --tcag-btn-hover-border: #4d955f;
+  --tcag-btn-hover-text: #4d955f;
+}
+
+[data-theme="darkmode"] .tcag-progress-panel {
+  background: #323333;
+  border-color: #646565;
+}
+
+[data-theme="darkmode"] .tcag-progress-panel__label {
+  color: #bbbbba;
+}
+
+[data-theme="darkmode"] .tcag-progress {
+  background: #404141;
+}
+
+[data-theme="darkmode"] .tcag-progress__bar {
+  background: #4d955f;
+}
+

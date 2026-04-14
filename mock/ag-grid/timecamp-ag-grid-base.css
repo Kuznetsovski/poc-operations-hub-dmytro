@@ -1,0 +1,178 @@
+/*
+  TimeCamp-like AG Grid styles (base / light)
+  Usage:
+    <link rel="stylesheet" href="mock2/ag-grid/timecamp-ag-grid-base.css" />
+    <div class="ag-theme-timecamp">...</div>
+*/
+
+:root {
+  --tcag-bg: #ffffff;
+  --tcag-bg-alt: #f8f8f8;
+  --tcag-border: #dbdbdb;
+  --tcag-text: #4f4f4f;
+  --tcag-text-muted: #6b6b6b;
+  --tcag-header-bg: #f8f8f8;
+  --tcag-header-text: #393939;
+  --tcag-accent: #4bb063;
+  --tcag-success-bg: #dbefe0;
+  --tcag-shadow: 0 6px 32px 0 rgba(220, 220, 220, 0.7);
+  --tcag-radius: 8px;
+  --tcag-font-family: Poppins, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+.ag-theme-timecamp {
+  --tcag-bg: var(--backgroundColor, #ffffff);
+  --tcag-bg-alt: var(--backgroundColor2, #f8f8f8);
+  --tcag-border: var(--borderColor, #dbdbdb);
+  --tcag-text: var(--fontColor, #4f4f4f);
+  --tcag-text-muted: var(--fontColor4, #6b6b6b);
+  --tcag-header-bg: var(--backgroundColor2, #f8f8f8);
+  --tcag-header-text: var(--fontColorTitle, #393939);
+  --tcag-accent: var(--algae, #4bb063);
+  --tcag-success-bg: var(--successBackground, #dbefe0);
+}
+
+.ag-theme-timecamp .ag-root-wrapper,
+.ag-theme-timecamp .ag-root-wrapper-body,
+.ag-theme-timecamp .ag-root {
+  border: 1px solid var(--tcag-border);
+  border-radius: var(--tcag-radius);
+  background: var(--tcag-bg);
+  color: var(--tcag-text);
+  box-shadow: var(--tcag-shadow);
+  font-family: var(--tcag-font-family);
+  font-size: 13px;
+}
+
+.ag-theme-timecamp .ag-root-wrapper {
+  overflow: hidden;
+}
+
+.ag-theme-timecamp .ag-header {
+  background: var(--tcag-header-bg);
+  border-bottom: 1px solid var(--tcag-border);
+}
+
+.ag-theme-timecamp .ag-header-row {
+  border-bottom: 1px solid var(--tcag-border);
+}
+
+.ag-theme-timecamp .ag-header-cell,
+.ag-theme-timecamp .ag-header-group-cell {
+  color: var(--tcag-header-text);
+  border-right: 1px solid var(--tcag-border);
+  font-weight: 500;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+.ag-theme-timecamp .ag-header-icon {
+  color: var(--tcag-text-muted);
+}
+
+.ag-theme-timecamp .ag-row {
+  border-bottom: 1px solid color-mix(in srgb, var(--tcag-border) 70%, transparent);
+}
+
+.ag-theme-timecamp .ag-row-even {
+  background: var(--tcag-bg-alt);
+}
+
+.ag-theme-timecamp .ag-row-odd {
+  background: var(--tcag-bg);
+}
+
+.ag-theme-timecamp .ag-row-hover,
+.ag-theme-timecamp .ag-row-hover .ag-cell {
+  background: #eaeaea !important;
+}
+
+.ag-theme-timecamp .ag-row-selected,
+.ag-theme-timecamp .ag-row-selected .ag-cell {
+  background: var(--tcag-success-bg) !important;
+}
+
+.ag-theme-timecamp .ag-row-selected {
+  box-shadow: inset 3px 0 0 0 var(--tcag-accent);
+}
+
+.ag-theme-timecamp .ag-cell {
+  border-right: 1px solid color-mix(in srgb, var(--tcag-border) 55%, transparent);
+  padding: 6px 8px;
+  line-height: 1.4;
+}
+
+.ag-theme-timecamp .ag-cell:focus-visible,
+.ag-theme-timecamp .ag-cell-focus {
+  outline: 1px solid var(--tcag-accent);
+  outline-offset: -1px;
+}
+
+.ag-theme-timecamp .ag-floating-filter-body {
+  background: var(--tcag-bg);
+}
+
+.ag-theme-timecamp .ag-floating-filter-input {
+  border: 1px solid var(--tcag-border);
+  border-radius: 6px;
+  font-size: 12px;
+  padding: 2px 6px;
+}
+
+.ag-theme-timecamp .ag-floating-filter-input:focus-visible {
+  border-color: var(--tcag-accent);
+  outline: 1px solid var(--tcag-accent);
+  outline-offset: 0;
+}
+
+.ag-theme-timecamp .ag-status-bar,
+.ag-theme-timecamp .ag-paging-panel {
+  border-top: 1px solid var(--tcag-border);
+  background: var(--tcag-bg-alt);
+  color: var(--tcag-text-muted);
+  font-size: 12px;
+}
+
+.ag-theme-timecamp .ag-paging-button {
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 2px 6px;
+}
+
+.ag-theme-timecamp .ag-paging-button:hover {
+  border-color: var(--tcag-border);
+  background: var(--tcag-bg);
+}
+
+.ag-theme-timecamp .ag-paging-button:focus-visible {
+  outline: 1px solid var(--tcag-accent);
+  outline-offset: 1px;
+}
+
+.ag-theme-timecamp .ag-checkbox-input-wrapper {
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--tcag-border);
+  border-radius: 3px;
+  background: #fff;
+}
+
+.ag-theme-timecamp .ag-checkbox-input-wrapper.ag-checked,
+.ag-theme-timecamp .ag-checkbox-input-wrapper.ag-indeterminate {
+  background: var(--tcag-accent);
+  border-color: var(--tcag-accent);
+}
+
+.ag-theme-timecamp .ag-checkbox-input-wrapper.ag-checked::after,
+.ag-theme-timecamp .ag-checkbox-input-wrapper.ag-indeterminate::after {
+  content: "";
+  display: block;
+  width: 8px;
+  height: 5px;
+  border: 2px solid #fff;
+  border-top: 0;
+  border-right: 0;
+  transform: translate(1px, 1px) rotate(-45deg);
+}
+
+  background: #484848;

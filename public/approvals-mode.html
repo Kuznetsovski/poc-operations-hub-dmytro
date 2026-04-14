@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Approvals Mode</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: Poppins, system-ui, -apple-system, Segoe UI, sans-serif;
+        background: #f3f4f6;
+        color: #111827;
+      }
+      .wrap {
+        max-width: 420px;
+        margin: 40px auto;
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        padding: 16px;
+      }
+      h1 {
+        margin: 0 0 10px;
+        font-size: 16px;
+      }
+      p {
+        margin: 0 0 14px;
+        color: #6b7280;
+        font-size: 13px;
+      }
+      .row {
+        display: flex;
+        gap: 8px;
+      }
+      button {
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        padding: 8px 10px;
+        background: #fff;
+        cursor: pointer;
+        font-size: 13px;
+      }
+      button.active {
+        background: #e5e7eb;
+        border-color: #9ca3af;
+        font-weight: 600;
+      }
+      .ok {
+        margin-top: 12px;
+        font-size: 12px;
+        color: #059669;
+        min-height: 18px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>Approvals mode switch</h1>
+      <p>Hidden config page for the main Approvals tab.</p>
+      <div class="row">
+        <button data-mode="daily">daily</button>
+        <button data-mode="weekly">weekly</button>
+        <button data-mode="monthly">monthly</button>
+        <button data-mode="project">project</button>
+        <button data-mode="client">client</button>
+        <button data-mode="plan-free">plan free</button>
+      </div>
+      <div class="ok" id="status"></div>
+    </div>
+
+    <script>
+      const KEY = 'tc-approvals-granularity';
+      const buttons = Array.from(document.querySelectorAll('button[data-mode]'));
+      const status = document.getElementById('status');
+
+      const current = () => {
+        const v = localStorage.getItem(KEY);
+        return v === 'weekly' ||
+          v === 'monthly' ||
+          v === 'project' ||
+          v === 'client' ||
+          v === 'plan-free'
+          ? v
+          : 'daily';
+      };
+
+      const paint = () => {
+        const value = current();
+        buttons.forEach((b) => b.classList.toggle('active', b.dataset.mode === value));
+      };
+
+      buttons.forEach((b) => {
+        b.addEventListener('click', () => {
+          localStorage.setItem(KEY, b.dataset.mode);
+          paint();
+          status.textContent = `Saved: ${b.dataset.mode}`;
+        });
+      });
+
+      paint();
+      status.textContent = `Current: ${current()}`;
+    </script>
+  </body>
+</html>

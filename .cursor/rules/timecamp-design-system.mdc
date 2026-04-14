@@ -1,0 +1,32 @@
+---
+description: Build UI to match the TimeCamp design system using viserion and drogon patterns
+alwaysApply: true
+---
+
+# TimeCamp Design System
+
+Build new UI in the TimeCamp Storybook style. Prefer `viserion` for app-level UI patterns and `drogon` for foundational controls and input primitives.
+
+## Foundations
+
+- Prefer an 8px spacing scale and compact vertical rhythm.
+- Keep surfaces clean and flat with white backgrounds, subtle gray borders, soft hover states, and minimal shadows.
+- Favor 14px body text, medium-weight labels, and muted secondary text.
+- Use simple radii and crisp separators; avoid flashy or overly rounded UI.
+- Keep controls, toolbars, forms, and filters dense and efficient.
+
+## Component Choices
+
+- Always use TimeCamp button hierarchy: one clear primary action, quieter secondary actions, and restrained tertiary actions.
+- Prefer `viserion/shared/ui/*` patterns for app UI such as `Button`, `ButtonGroup`, `SplitButton`, `IconButton`, `Input`, `Textarea`, `Checkbox`, `RadioGroup`, `DatePicker`, `Dialog`, `Drawer`, `DropdownMenu`, `Popover`, `Table`, `Badge`, `Typography`, and `BulkActionsToolbar`.
+- Use `drogon/*` as the reference for foundational controls such as `buttons/Button`, `buttons/ButtonGroup`, `inputs/BaseInput`, `inputs/Checkbox`, `inputs/Radio`, `inputs/Textarea`, `Combobox`, `TagPicker`, `Table`, `Modal`, `NavigationTabs`, and picker patterns.
+- When both libraries offer similar patterns, prefer `viserion` first and use `drogon` for base styling and interaction cues.
+- Reuse grouped controls, inline filters, and action menus instead of inventing custom shells.
+- Keep forms compact, aligned, and easy to scan.
+
+## Implementation Guardrails
+
+- Mirror local code patterns before adding abstractions.
+- Keep diffs minimal and focused on the requested UI change.
+- Preserve behavior unless the task explicitly changes UX.
+- Avoid dead code, commented-out blocks, and unused imports in touched files.

@@ -1,0 +1,38 @@
+/*
+  TimeCamp-like AG Grid styles (darkmode overrides)
+  Requires: timecamp-ag-grid-base.css
+*/
+
+[data-theme="darkmode"] .ag-theme-timecamp {
+  --tcag-bg: var(--blackSix, #323333);
+  --tcag-bg-alt: var(--blackFour, #38393a);
+  --tcag-border: var(--greyFour, #646565);
+  --tcag-text: var(--whiteSeven, #bbbbba);
+  --tcag-text-muted: var(--warmGrey, #8a8a8a);
+  --tcag-header-bg: var(--blackFive, #3c3c3d);
+  --tcag-header-text: var(--whiteEight, #e8e9e9);
+  --tcag-accent: var(--lightForestGreen2, #4d955f);
+  --tcag-success-bg: rgba(75, 176, 99, 0.16);
+  --tcag-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+}
+
+[data-theme="darkmode"] .ag-theme-timecamp .ag-row-hover,
+[data-theme="darkmode"] .ag-theme-timecamp .ag-row-hover .ag-cell {
+  background: rgba(255, 255, 255, 0.05) !important;
+}
+
+[data-theme="darkmode"] .ag-theme-timecamp .ag-checkbox-input-wrapper {
+  background: var(--blackFour, #38393a);
+  border-color: var(--greyFour, #646565);
+}
+
+[data-theme="darkmode"] .ag-theme-timecamp .ag-paging-button:hover {
+  background: var(--blackFive, #3c3c3d);
+}
+
+[data-theme="darkmode"] .ag-theme-timecamp .ag-header-icon,
+[data-theme="darkmode"] .ag-theme-timecamp .ag-icon {
+  color: var(--warmGrey, #8a8a8a);
+}
+
+  background: rgba(187, 187, 186, 0.4);

@@ -1,0 +1,28 @@
+---
+description: Keep AG Grid aligned with TimeCamp table density, filters, and existing tc-grid-container overrides
+alwaysApply: true
+---
+
+# AG Grid TimeCamp
+
+When editing tables or grids, keep AG Grid visually aligned with the TimeCamp UI system and extend the existing project styling instead of introducing a separate grid language.
+
+## Grid Styling
+
+- Reuse and extend the existing `tc-grid-container` rules in `src/index.css`.
+- Preserve the established compact rhythm: 32px header height, 32px row height, and 8px horizontal cell padding.
+- Keep grid surfaces flat with white rows, light gray borders, subtle header backgrounds, and restrained hover/selection states.
+- Maintain compact checkbox, badge, chip, and inline action styling inside the grid.
+
+## Table Behavior
+
+- Match TimeCamp table density and filtering patterns: compact headers, inline filters, lightweight controls, and efficient row scanning.
+- Prefer action menus, badges, chips, and bulk-action patterns over large standalone buttons inside grid areas.
+- Keep toolbar actions and filter controls visually consistent with `viserion/shared/ui/Table` and `viserion/shared/ui/BulkActionsToolbar`.
+- Preserve AG Grid behavior unless the task explicitly changes sorting, grouping, filtering, selection, or editing flows.
+
+## Implementation Guardrails
+
+- Extend current AG Grid tokens and CSS variables before adding new custom classes.
+- Keep grid changes scoped; do not restyle unrelated tables or page sections.
+- Verify that grid UI still feels consistent with the rest of the TimeCamp-inspired interface.
