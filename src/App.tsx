@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo, useRef, useCallback, startTransition, type CSSProperties } from 'react';
+import { useState, useEffect, useLayoutEffect, useMemo, useRef, useCallback, startTransition, type CSSProperties } from 'react';
 import { AgGridReact } from 'ag-grid-react';
 import { 
   type ColDef, 
@@ -3794,6 +3794,59 @@ const TABS = [
   },
 ];
 
+type TabIconPickerCategory = 'all' | 'analytics' | 'time-activity' | 'management' | 'other';
+
+type TabIconOption = {
+  iconClass: string;
+  label: string;
+  category: Exclude<TabIconPickerCategory, 'all'>;
+};
+
+const TAB_ICON_CATEGORY_META: { id: Exclude<TabIconPickerCategory, 'all'>; label: string }[] = [
+  { id: 'analytics', label: 'Analytics' },
+  { id: 'time-activity', label: 'Time & Activity' },
+  { id: 'management', label: 'Management' },
+  { id: 'other', label: 'Other' },
+];
+
+const TAB_ICON_PICKER_TABS: { id: TabIconPickerCategory; label: string }[] = [
+  { id: 'all', label: 'All' },
+  ...TAB_ICON_CATEGORY_META.map(({ id, label }) => ({ id, label })),
+];
+
+const TAB_ICON_OPTIONS: TabIconOption[] = [
+  { iconClass: 'fa-table-list', label: 'Table list', category: 'analytics' },
+  { iconClass: 'fa-arrow-trend-up', label: 'Arrow trend up', category: 'analytics' },
+  { iconClass: 'fa-chart-pie', label: 'Chart pie', category: 'analytics' },
+  { iconClass: 'fa-coins', label: 'Coins', category: 'analytics' },
+  { iconClass: 'fa-table-cells', label: 'Table pivot', category: 'analytics' },
+  { iconClass: 'fa-circle-dollar-to-slot', label: 'Circle dollar', category: 'analytics' },
+  { iconClass: 'fa-chart-column', label: 'File chart column', category: 'analytics' },
+  { iconClass: 'fa-note-sticky', label: 'Memo', category: 'analytics' },
+  { iconClass: 'fa-laptop', label: 'Laptop', category: 'time-activity' },
+  { iconClass: 'fa-calendar-days', label: 'Calendar lines', category: 'time-activity' },
+  { iconClass: 'fa-clock', label: 'Clock', category: 'time-activity' },
+  { iconClass: 'fa-clipboard-check', label: 'Clipboard check', category: 'management' },
+  { iconClass: 'fa-users', label: 'Users', category: 'management' },
+  { iconClass: 'fa-folder-tree', label: 'Folders', category: 'management' },
+  { iconClass: 'fa-gauge-high', label: 'Gauge', category: 'other' },
+  { iconClass: 'fa-horse', label: 'Alicorn', category: 'other' },
+  { iconClass: 'fa-book', label: 'Book', category: 'other' },
+  { iconClass: 'fa-building', label: 'Buildings', category: 'other' },
+  { iconClass: 'fa-crown', label: 'Crown', category: 'other' },
+  { iconClass: 'fa-flag', label: 'Flag', category: 'other' },
+];
+
+function getTabIconPickerSections(pickerTab: TabIconPickerCategory): { title?: string; icons: TabIconOption[] }[] {
+  if (pickerTab === 'all') {
+    return TAB_ICON_CATEGORY_META.map(({ id, label }) => ({
+      title: label,
+      icons: TAB_ICON_OPTIONS.filter((option) => option.category === id),
+    }));
+  }
+  return [{ icons: TAB_ICON_OPTIONS.filter((option) => option.category === pickerTab) }];
+}
+
 type SidebarMenuItem = {
   id: string;
   label: string;
@@ -3853,8 +3906,13 @@ function App() {
   const [csvColumnFields, setCsvColumnFields] = useState<string[] | null>(null);
   const [activeTab, setActiveTab] = useState('view-1');
   const [tabMenuOpen, setTabMenuOpen] = useState<string | null>(null);
+  const [tabIconSubmenuOpen, setTabIconSubmenuOpen] = useState<string | null>(null);
+  const [tabIconPickerTab, setTabIconPickerTab] = useState<TabIconPickerCategory>('all');
+  const [tabIconOverrides, setTabIconOverrides] = useState<Record<string, string>>({});
+  const [tabIconSubmenuPos, setTabIconSubmenuPos] = useState<CSSProperties>({});
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
   const accountMenuRef = useRef<HTMLDivElement>(null);
+  const tabIconAnchorRef = useRef<HTMLDivElement>(null);
   const restoreDefaultViewHandlersRef = useRef<Record<string, (() => void) | undefined>>({});
   const [approvalsGranularity, setApprovalsGranularity] = useState<
     'daily' | 'weekly' | 'monthly' | 'project' | 'client' | 'plan-free'
@@ -4099,6 +4157,7 @@ function App() {
   }, []);
 
   const getTabIconClass = useCallback((tabId: string) => {
+    if (tabIconOverrides[tabId]) return tabIconOverrides[tabId];
     if (tabId === 'view-1') return 'fa-list';
     if (tabId === 'view-2') return 'fa-calendar-week';
     if (tabId === 'view-3') return 'fa-sack-dollar';
@@ -4106,7 +4165,50 @@ function App() {
     if (tabId === 'view-4') return 'fa-users';
     if (tabId === 'view-5') return 'fa-calendar-days';
     return 'fa-receipt';
+  }, [tabIconOverrides]);
+
+  const closeTabMenu = useCallback(() => {
+    setTabMenuOpen(null);
+    setTabIconSubmenuOpen(null);
+    setTabIconPickerTab('all');
   }, []);
+
+  const handleTabIconSelect = useCallback((tabId: string, iconClass: string) => {
+    setTabIconOverrides((prev) => ({ ...prev, [tabId]: iconClass }));
+    setTabIconSubmenuOpen(null);
+    setTabIconPickerTab('all');
+  }, []);
+
+  const updateTabIconSubmenuPosition = useCallback(() => {
+    const anchor = tabIconAnchorRef.current;
+    if (!anchor) return;
+    const rect = anchor.getBoundingClientRect();
+    const submenuWidth = 228;
+    const gap = 6;
+    const viewportPadding = 8;
+    let left = rect.right + gap;
+    if (left + submenuWidth > window.innerWidth - viewportPadding) {
+      left = Math.max(viewportPadding, rect.left - submenuWidth - gap);
+    }
+    setTabIconSubmenuPos({
+      top: rect.top,
+      left,
+    });
+  }, []);
+
+  useLayoutEffect(() => {
+    if (!tabIconSubmenuOpen) {
+      setTabIconSubmenuPos({});
+      return;
+    }
+    updateTabIconSubmenuPosition();
+    window.addEventListener('resize', updateTabIconSubmenuPosition);
+    window.addEventListener('scroll', updateTabIconSubmenuPosition, true);
+    return () => {
+      window.removeEventListener('resize', updateTabIconSubmenuPosition);
+      window.removeEventListener('scroll', updateTabIconSubmenuPosition, true);
+    };
+  }, [tabIconSubmenuOpen, tabIconPickerTab, updateTabIconSubmenuPosition]);
 
   useEffect(() => {
     if (!tabMenuOpen) return;
@@ -4114,11 +4216,11 @@ function App() {
       const t = e.target as HTMLElement | null;
       if (!t) return;
       if (t.closest('.tc-tab-menu')) return;
-      setTabMenuOpen(null);
+      closeTabMenu();
     };
     document.addEventListener('mousedown', onDocMouseDown);
     return () => document.removeEventListener('mousedown', onDocMouseDown);
-  }, [tabMenuOpen]);
+  }, [tabMenuOpen, closeTabMenu]);
 
   useEffect(() => {
     if (!accountMenuOpen) return;
@@ -4135,8 +4237,8 @@ function App() {
   const handleSidebarItemClick = useCallback((tabId?: string) => {
     if (!tabId) return;
     setActiveTab(tabId);
-    setTabMenuOpen(null);
-  }, []);
+    closeTabMenu();
+  }, [closeTabMenu]);
 
   const activeSidebarItemId = useMemo(() => {
     const normalizedTab = activeTab === 'view-7' || activeTab === 'view-8' ? 'view-6' : activeTab;
@@ -4293,7 +4395,13 @@ function App() {
                       title="Tab options"
                       onClick={(e) => {
                         e.stopPropagation();
-                        setTabMenuOpen((prev) => (prev === tab.id ? null : tab.id));
+                        if (tabMenuOpen === tab.id) {
+                          closeTabMenu();
+                          return;
+                        }
+                        setTabIconSubmenuOpen(null);
+                        setTabIconPickerTab('all');
+                        setTabMenuOpen(tab.id);
                       }}
                     >
                       <i className="fas fa-ellipsis-h" aria-hidden="true" />
@@ -4306,7 +4414,7 @@ function App() {
                           role="menuitem"
                           onClick={() => {
                             restoreDefaultViewHandlersRef.current[tab.id]?.();
-                            setTabMenuOpen(null);
+                            closeTabMenu();
                           }}
                         >
                           <i className="fas fa-arrow-left tc-tab-menu-item-icon" aria-hidden="true" />
@@ -4321,7 +4429,7 @@ function App() {
                           onClick={() => {
                             if (activeTab !== tab.id || !tabViewDirty[tab.id]) return;
                             saveViewHandlersRef.current[tab.id]?.();
-                            setTabMenuOpen(null);
+                            closeTabMenu();
                           }}
                         >
                           <i className="fas fa-save tc-tab-menu-item-icon" aria-hidden="true" />
@@ -4331,6 +4439,32 @@ function App() {
                           <i className="fas fa-pen tc-tab-menu-item-icon" aria-hidden="true" />
                           Rename
                         </button>
+                        <div
+                          className="tc-tab-menu-item-wrap"
+                          ref={tabMenuOpen === tab.id ? tabIconAnchorRef : undefined}
+                        >
+                          <button
+                            type="button"
+                            className={`tc-tab-menu-item tc-tab-menu-item--submenu${tabIconSubmenuOpen === tab.id ? ' tc-tab-menu-item--open' : ''}`}
+                            role="menuitem"
+                            aria-haspopup="menu"
+                            aria-expanded={tabIconSubmenuOpen === tab.id}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setTabIconSubmenuOpen((prev) => {
+                                if (prev === tab.id) return null;
+                                setTabIconPickerTab('all');
+                                return tab.id;
+                              });
+                            }}
+                          >
+                            <span className="tc-tab-menu-item-main">
+                              <i className="fas fa-shuffle tc-tab-menu-item-icon" aria-hidden="true" />
+                              Icon
+                            </span>
+                            <i className="fas fa-chevron-right tc-tab-menu-item-arrow" aria-hidden="true" />
+                          </button>
+                        </div>
                         <button type="button" className="tc-tab-menu-item" role="menuitem">
                           <i className="fas fa-copy tc-tab-menu-item-icon" aria-hidden="true" />
                           Duplicate
@@ -4339,6 +4473,66 @@ function App() {
                           <i className="fas fa-trash tc-tab-menu-item-icon tc-tab-menu-item-icon--danger" aria-hidden="true" />
                           Delete
                         </button>
+                      </div>
+                    )}
+                    {tabIconSubmenuOpen === tab.id && (
+                      <div
+                        className="tc-tab-icon-submenu"
+                        role="menu"
+                        aria-label="Choose icon"
+                        style={tabIconSubmenuPos}
+                      >
+                        <div className="tc-tab-icon-submenu-tabs" role="tablist" aria-label="Icon categories">
+                          {TAB_ICON_PICKER_TABS.map((pickerTab) => (
+                            <button
+                              key={pickerTab.id}
+                              type="button"
+                              role="tab"
+                              className={`tc-tab-icon-submenu-tab${tabIconPickerTab === pickerTab.id ? ' tc-tab-icon-submenu-tab--active' : ''}`}
+                              aria-selected={tabIconPickerTab === pickerTab.id}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setTabIconPickerTab(pickerTab.id);
+                              }}
+                            >
+                              {pickerTab.label}
+                            </button>
+                          ))}
+                        </div>
+                        <div className="tc-tab-icon-submenu-body">
+                          {getTabIconPickerSections(tabIconPickerTab).map((section) => (
+                            <div
+                              key={section.title ?? tabIconPickerTab}
+                              className="tc-tab-icon-submenu-section"
+                            >
+                              {section.title && (
+                                <div className="tc-tab-icon-submenu-section-title">{section.title}</div>
+                              )}
+                              <div className="tc-tab-icon-submenu-grid">
+                                {section.icons.map((option) => {
+                                  const isSelected = getTabIconClass(tab.id) === option.iconClass;
+                                  return (
+                                    <button
+                                      key={`${option.category}-${option.iconClass}`}
+                                      type="button"
+                                      className={`tc-tab-icon-submenu-cell${isSelected ? ' tc-tab-icon-submenu-cell--selected' : ''}`}
+                                      role="menuitemradio"
+                                      aria-checked={isSelected}
+                                      aria-label={option.label}
+                                      title={option.label}
+                                      onClick={(e) => {
+                                        e.stopPropagation();
+                                        handleTabIconSelect(tab.id, option.iconClass);
+                                      }}
+                                    >
+                                      <i className={`fas ${option.iconClass}`} aria-hidden="true" />
+                                    </button>
+                                  );
+                                })}
+                              </div>
+                            </div>
+                          ))}
+                        </div>
                       </div>
                     )}
                   </div>
