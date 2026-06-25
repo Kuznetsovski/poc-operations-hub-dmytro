@@ -649,68 +649,12 @@ textarea {
   animation: tc-tab-menu-panel-in 120ms ease-out;
 }
 
-.tc-tab-icon-submenu-tabs {
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  margin-bottom: 8px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid #eef0f3;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.tc-tab-icon-submenu-tabs::-webkit-scrollbar {
-  display: none;
-}
-
-.tc-tab-icon-submenu-tab {
-  flex: 0 0 auto;
-  min-height: 28px;
-  padding: 4px 8px;
-  border: none;
-  border-radius: 6px;
-  background: transparent;
-  font-size: 11px;
-  font-weight: 500;
-  color: #6b7280;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background-color 80ms ease, color 80ms ease;
-}
-
-.tc-tab-icon-submenu-tab:hover {
-  background: #f3f4f6;
-  color: #111827;
-}
-
-.tc-tab-icon-submenu-tab--active {
-  background: #f3f4f6;
-  color: #111827;
-}
-
-.tc-tab-icon-submenu-body {
-  max-height: 280px;
-  overflow-y: auto;
-}
-
-.tc-tab-icon-submenu-section + .tc-tab-icon-submenu-section {
-  margin-top: 8px;
-  padding-top: 4px;
-}
-
-.tc-tab-icon-submenu-section-title {
-  margin: 0 0 6px;
-  padding: 0 2px;
-  font-size: 11px;
-  font-weight: 500;
-  color: #9ca3af;
-}
-
 .tc-tab-icon-submenu-grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 2px;
+  max-height: 280px;
+  overflow-y: auto;
 }
 
 .tc-tab-icon-submenu-cell {
